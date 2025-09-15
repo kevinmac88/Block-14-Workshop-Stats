@@ -3,7 +3,13 @@
  * @returns {number} the length of the array
  */
 function getLength(numbers) {
-  // TODO
+  //   let length = 0;
+  //   for (let i = 0; i < numbers.length; i++) {
+  //     length += 1;
+  //   }
+  //   return length;
+  // }
+  return numbers.length;
 }
 
 /**
@@ -11,7 +17,11 @@ function getLength(numbers) {
  * @returns {number} the sum of the numbers
  */
 function getSum(numbers) {
-  // TODO
+  let total = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    total += numbers[i];
+  }
+  return total;
 }
 
 /**
@@ -19,7 +29,13 @@ function getSum(numbers) {
  * @returns {number} the mean of the numbers
  */
 function getMean(numbers) {
-  // TODO
+  if (!numbers.length) {
+    alert("must input at least one number");
+    return;
+  }
+  const sum = getSum(numbers);
+  const numItems = getLength(numbers);
+  return sum / numItems;
 }
 
 /**
@@ -27,7 +43,14 @@ function getMean(numbers) {
  * @returns {number} the smallest of the numbers
  */
 function getMin(numbers) {
-  // TODO
+  let min = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] < min) {
+      min = numbers[i];
+    }
+  }
+
+  return min;
 }
 
 /**
@@ -35,7 +58,13 @@ function getMin(numbers) {
  * @returns {number} the largest of the numbers
  */
 function getMax(numbers) {
-  // TODO
+  let max = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+      max = numbers[i];
+    }
+  }
+  return max;
 }
 
 /**
@@ -43,7 +72,9 @@ function getMax(numbers) {
  * @returns {number} the range of the numbers (max - min)
  */
 function getRange(numbers) {
-  // TODO
+  let min = getMin(numbers);
+  let max = getMax(numbers);
+  return max - min;
 }
 
 /**
@@ -51,7 +82,13 @@ function getRange(numbers) {
  * @returns {number[]} the even numbers in the array
  */
 function getEvens(numbers) {
-  // TODO
+  let evenNums = [];
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 === 0) {
+      evenNums.push(numbers[i]);
+    }
+  }
+  return evenNums;
 }
 
 /**
@@ -59,7 +96,13 @@ function getEvens(numbers) {
  * @returns {number[]} the odd numbers in the array
  */
 function getOdds(numbers) {
-  // TODO
+  let oddNums = [];
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 !== 0) {
+      oddNums.push(numbers[i]);
+    }
+  }
+  return oddNums;
 }
 
 // === READ BUT DO NOT EDIT THE CODE BELOW ===
